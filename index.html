@@ -2,8 +2,12 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Diagnóstico QuickBooks | Envio por e-mail</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>QuickBooks | Diagnóstico de Dificuldades</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * {
             margin: 0;
@@ -12,208 +16,248 @@
         }
 
         body {
-            background: #eef2f7;
-            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-            padding: 2rem 1rem;
-            color: #1a2c3e;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 32px;
-            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
-            overflow: hidden;
+            background: linear-gradient(145deg, #e0f7fa 0%, #b2ebf2 100%);
+            font-family: 'Inter', sans-serif;
             padding: 2rem 1.5rem;
+            color: #004d40;
+            line-height: 1.4;
         }
 
-        h1 {
-            font-size: 1.9rem;
-            font-weight: 600;
-            background: linear-gradient(135deg, #0e5c6f, #1e8f9c);
+        .survey-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00838f, #00acc1);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
+            letter-spacing: -0.3px;
             margin-bottom: 0.5rem;
         }
-
-        .sub {
-            color: #4a627a;
-            border-left: 4px solid #1e8f9c;
-            padding-left: 1rem;
-            margin-bottom: 2rem;
-            font-size: 0.95rem;
+        .hero p {
+            font-size: 1rem;
+            color: #006064;
+            max-width: 600px;
+            margin: 0 auto;
+            border-top: 2px solid #80deea;
+            display: inline-block;
+            padding-top: 0.75rem;
         }
 
         .card {
-            background: #f9fbfd;
-            border-radius: 24px;
-            padding: 1.5rem;
+            background: rgba(255,255,255,0.96);
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0,0,0,0.02);
+            padding: 1.8rem;
             margin-bottom: 2rem;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-            border: 1px solid #e2edf2;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(0, 188, 212, 0.3);
         }
 
-        .card-title {
-            font-size: 1.4rem;
-            font-weight: 600;
-            margin-bottom: 1.2rem;
+        .card:hover {
+            box-shadow: 0 24px 40px -14px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-header {
             display: flex;
             align-items: center;
-            gap: 10px;
-            color: #0f5c6b;
-            border-bottom: 2px solid #cbdde6;
-            padding-bottom: 0.5rem;
+            gap: 12px;
+            margin-bottom: 1.8rem;
+            border-bottom: 2px solid #b2ebf2;
+            padding-bottom: 0.8rem;
         }
-
-        .card-title span {
-            background: #1e8f9c20;
+        .card-header i {
+            font-size: 1.8rem;
+            color: #00acc1;
+            background: #e0f7fa;
+            padding: 10px;
+            border-radius: 20px;
+        }
+        .card-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #006064;
+            letter-spacing: -0.2px;
+        }
+        .card-header span {
+            background: #b2ebf2;
             padding: 4px 12px;
             border-radius: 40px;
-            font-size: 0.9rem;
-            font-weight: normal;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #006064;
+            margin-left: auto;
         }
 
         .form-group {
-            margin-bottom: 1.6rem;
+            margin-bottom: 1.8rem;
         }
-
         label {
-            font-weight: 500;
+            font-weight: 600;
             display: block;
-            margin-bottom: 8px;
-            color: #1f3b4c;
+            margin-bottom: 0.6rem;
+            color: #006064;
+            font-size: 0.95rem;
         }
-
         .radio-group, .checkbox-group {
             display: flex;
             flex-wrap: wrap;
             gap: 1.2rem;
             align-items: center;
-            margin-top: 6px;
         }
-
         .radio-group label, .checkbox-group label {
+            font-weight: 500;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            font-weight: normal;
-            margin-bottom: 0;
+            gap: 8px;
+            background: #f8fafc;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            border: 1px solid #b2ebf2;
+            transition: 0.1s;
             cursor: pointer;
         }
+        .radio-group label:hover, .checkbox-group label:hover {
+            background: #e0f7fa;
+            border-color: #4dd0e1;
+        }
+        input[type="radio"], input[type="checkbox"] {
+            accent-color: #00acc1;
+            width: 18px;
+            height: 18px;
+            margin: 0;
+        }
 
-        input, select, textarea {
-            border-radius: 14px;
-            border: 1px solid #cbd5e1;
-            padding: 10px 14px;
-            font-size: 0.95rem;
+        select, textarea, input[type="text"] {
             width: 100%;
-            font-family: inherit;
+            padding: 12px 16px;
+            border-radius: 24px;
+            border: 1px solid #b2ebf2;
+            background: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
             transition: 0.2s;
         }
-
-        input:focus, select:focus, textarea:focus {
+        select:focus, textarea:focus, input:focus {
             outline: none;
-            border-color: #1e8f9c;
-            box-shadow: 0 0 0 3px #1e8f9c30;
+            border-color: #00acc1;
+            box-shadow: 0 0 0 3px rgba(0, 172, 193, 0.2);
         }
 
-        .checkbox-group-scroll {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
+        .difficulty-table-wrapper {
+            overflow-x: auto;
+            border-radius: 24px;
             background: white;
-            padding: 0.8rem;
-            border-radius: 20px;
-            border: 1px solid #e2edf2;
+            border: 1px solid #b2ebf2;
         }
-
-        table {
+        .difficulty-table {
+            min-width: 620px;
             width: 100%;
             border-collapse: collapse;
             font-size: 0.85rem;
-            background: white;
-            border-radius: 20px;
-            overflow: auto;
-            display: block;
         }
-
-        th, td {
-            border: 1px solid #dce5ec;
-            padding: 12px 8px;
-            text-align: center;
-            vertical-align: middle;
-        }
-
-        th {
-            background: #e6f4f5;
+        .difficulty-table th {
+            background: #e0f7fa;
+            padding: 14px 8px;
             font-weight: 600;
-            color: #115e6b;
+            color: #006064;
         }
-
-        td:first-child {
+        .difficulty-table td {
+            padding: 12px 6px;
+            border-bottom: 1px solid #b2ebf2;
+            text-align: center;
+        }
+        .difficulty-table td:first-child {
             text-align: left;
             font-weight: 500;
-            background-color: #fefefe;
+            background: #fdfdfd;
         }
-
         .radio-inline {
             display: flex;
             justify-content: center;
-            gap: 8px;
+            gap: 10px;
             flex-wrap: wrap;
         }
-
         .radio-inline label {
-            margin: 0;
             font-weight: normal;
-            display: inline-flex;
-            align-items: center;
+            background: transparent;
+            padding: 0;
+            margin: 0;
             gap: 4px;
         }
 
-        .btn-group {
+        .checkbox-grid {
             display: flex;
             flex-wrap: wrap;
             gap: 1rem;
-            margin-top: 2rem;
-            justify-content: space-between;
+        }
+        .checkbox-grid label {
+            background: #f9fbfd;
+            padding: 8px 16px;
+            border-radius: 40px;
+            border: 1px solid #b2ebf2;
+            font-weight: 500;
         }
 
-        button {
-            background: #1e8f9c;
-            color: white;
-            border: none;
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .btn {
             padding: 12px 28px;
             border-radius: 40px;
             font-weight: 600;
-            font-size: 1rem;
+            font-size: 0.9rem;
+            border: none;
             cursor: pointer;
-            transition: 0.2s;
+            transition: all 0.2s;
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            font-family: 'Inter', sans-serif;
         }
-
-        button:hover {
-            background: #0e6f7c;
-            transform: scale(1.02);
+        .btn-primary {
+            background: #00838f;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
         }
-
+        .btn-primary:hover {
+            background: #006064;
+            transform: translateY(-2px);
+        }
         .btn-secondary {
-            background: #4b6a7e;
+            background: #e0f7fa;
+            color: #006064;
+            border: 1px solid #4dd0e1;
         }
-
         .btn-secondary:hover {
-            background: #2c4b5e;
+            background: #b2ebf2;
         }
-
         .btn-email {
-            background: #c2410c;
+            background: #00acc1;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
         }
         .btn-email:hover {
-            background: #9a3412;
+            background: #00838f;
+            transform: translateY(-2px);
+        }
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #006064;
         }
 
         .modal {
@@ -221,73 +265,78 @@
             position: fixed;
             top: 0; left: 0;
             width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5);
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(3px);
             justify-content: center;
             align-items: center;
             z-index: 1000;
         }
-
-        .modal-content {
+        .modal-card {
             background: white;
-            max-width: 700px;
+            max-width: 680px;
             width: 90%;
-            border-radius: 32px;
+            border-radius: 40px;
             padding: 1.8rem;
-            max-height: 80vh;
-            overflow-y: auto;
-            box-shadow: 0 25px 40px rgba(0,0,0,0.3);
+            box-shadow: 0 30px 45px rgba(0,0,0,0.2);
         }
-
-        .modal-content h3 {
+        .modal-card h3 {
+            font-size: 1.5rem;
             margin-bottom: 1rem;
-            color: #0f5c6b;
+            color: #00838f;
         }
-
-        .modal-content pre {
-            background: #f0f4f8;
+        .modal-card pre {
+            background: #e0f7fa;
             padding: 1rem;
-            border-radius: 16px;
+            border-radius: 24px;
             overflow-x: auto;
             font-size: 0.8rem;
             white-space: pre-wrap;
+            font-family: monospace;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            justify-content: flex-end;
         }
 
-        .close-modal {
-            background: #8faaaf;
-            margin-top: 1rem;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 2rem;
-            font-size: 0.75rem;
-            color: #6c868e;
-        }
-
-        @media (max-width: 700px) {
-            .container {
+        @media (max-width: 680px) {
+            body {
                 padding: 1rem;
             }
-            th, td {
-                padding: 8px 4px;
+            .card {
+                padding: 1.2rem;
             }
-            .radio-inline label {
-                font-size: 0.75rem;
+            .card-header h2 {
+                font-size: 1.2rem;
+            }
+            .radio-group, .checkbox-group {
+                gap: 0.8rem;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
             }
         }
     </style>
 </head>
 <body>
-<div class="container">
-    <h1>📊 Diagnóstico de dificuldades com o QuickBooks</h1>
-    <div class="sub">Responda com honestidade. Suas respostas serão enviadas por e-mail para análise (após clique no botão laranja).</div>
+<div class="survey-container">
+    <div class="hero">
+        <h1><i class="fas fa-chalkboard-user"></i> QuickBooks · Diagnóstico</h1>
+        <p>Identifique pontos de melhoria e dificuldades no uso do sistema.</p>
+    </div>
 
-    <form id="questionarioForm">
-        <!-- SEÇÃO 1 – PERFIL -->
+    <form id="qbForm">
+        <!-- Perfil -->
         <div class="card">
-            <div class="card-title">🧑‍💼 Perfil de uso <span>1/7</span></div>
+            <div class="card-header">
+                <i class="fas fa-user-circle"></i>
+                <h2>Perfil de uso</h2>
+                <span>passo 1</span>
+            </div>
             <div class="form-group">
-                <label>1. Há quanto tempo você usa o QuickBooks?</label>
+                <label>1. Há quanto tempo utiliza o QuickBooks?</label>
                 <div class="radio-group">
                     <label><input type="radio" name="tempoUso" value="Menos de 3 meses"> Menos de 3 meses</label>
                     <label><input type="radio" name="tempoUso" value="3 a 12 meses"> 3 a 12 meses</label>
@@ -296,7 +345,7 @@
                 </div>
             </div>
             <div class="form-group">
-                <label>2. Com que frequência usa o QuickBooks no dia a dia?</label>
+                <label>2. Frequência de uso no dia a dia?</label>
                 <div class="radio-group">
                     <label><input type="radio" name="frequencia" value="Várias vezes por dia"> Várias vezes/dia</label>
                     <label><input type="radio" name="frequencia" value="Uma vez por dia"> Uma vez/dia</label>
@@ -305,234 +354,321 @@
                 </div>
             </div>
             <div class="form-group">
-                <label>3. Qual versão do QuickBooks você mais utiliza?</label>
+                <label>3. Versão utilizada?</label>
                 <div class="radio-group">
                     <label><input type="radio" name="versao" value="QuickBooks Online"> QuickBooks Online</label>
-                    <label><input type="radio" name="versao" value="QuickBooks Desktop (Pro/Premier/Enterprise)"> Desktop (Pro/Premier)</label>
+                    <label><input type="radio" name="versao" value="QuickBooks Desktop"> Desktop (Pro/Premier)</label>
                     <label><input type="radio" name="versao" value="QuickBooks Self-Employed"> Self-Employed</label>
-                    <label><input type="radio" name="versao" value="Não sei informar"> Não sei informar</label>
+                    <label><input type="radio" name="versao" value="Não sei informar"> Não sei</label>
                 </div>
             </div>
         </div>
 
-        <!-- SEÇÃO 2 – TAREFAS EXECUTADAS -->
+        <!-- Tarefas executadas -->
         <div class="card">
-            <div class="card-title">✅ Tarefas que você precisa executar <span>2/7</span></div>
-            <div class="checkbox-group-scroll" id="tarefasCheckbox">
+            <div class="card-header">
+                <i class="fas fa-clipboard-list"></i>
+                <h2>Tarefas que você executa</h2>
+                <span>múltipla escolha</span>
+            </div>
+            <div class="checkbox-grid" id="tarefasGrid">
                 <label><input type="checkbox" name="tarefa" value="Lançar contas a pagar/receber"> 📑 Contas a pagar/receber</label>
-                <label><input type="checkbox" name="tarefa" value="Conciliar extratos bancários"> 🏦 Conciliar extratos</label>
-                <label><input type="checkbox" name="tarefa" value="Emitir notas fiscais ou faturas"> 📄 Emitir faturas/NFe</label>
+                <label><input type="checkbox" name="tarefa" value="Conciliar extratos bancários"> 🏦 Conciliação bancária</label>
+                <label><input type="checkbox" name="tarefa" value="Emitir notas fiscais ou faturas"> 📄 Emitir faturas</label>
                 <label><input type="checkbox" name="tarefa" value="Registrar despesas com categorização correta"> 💸 Registrar despesas</label>
-                <label><input type="checkbox" name="tarefa" value="Gerar relatórios (DRE, balancete, fluxo de caixa)"> 📊 Gerar relatórios</label>
-                <label><input type="checkbox" name="tarefa" value="Importar/exportar dados de bancos ou planilhas"> 🔄 Importar/exportar dados</label>
-                <label><input type="checkbox" name="tarefa" value="Controlar estoque"> 📦 Controlar estoque</label>
-                <label><input type="checkbox" name="tarefa" value="Fazer lançamentos contábeis manuais (débito/crédito)"> ✍️ Lançamentos manuais</label>
-                <label><input type="checkbox" name="tarefa" value="Configurar produtos/serviços"> ⚙️ Configurar produtos/serviços</label>
+                <label><input type="checkbox" name="tarefa" value="Gerar relatórios (DRE, balancete, fluxo de caixa)"> 📊 Relatórios</label>
+                <label><input type="checkbox" name="tarefa" value="Importar/exportar dados de bancos ou planilhas"> 🔄 Importar/exportar</label>
+                <label><input type="checkbox" name="tarefa" value="Controlar estoque"> 📦 Estoque</label>
+                <label><input type="checkbox" name="tarefa" value="Fazer lançamentos contábeis manuais"> ✍️ Lançamentos manuais</label>
+                <label><input type="checkbox" name="tarefa" value="Configurar produtos/serviços"> ⚙️ Configurar produtos</label>
                 <label><input type="checkbox" name="tarefa" value="Gerenciar folha de pagamento"> 👥 Folha de pagamento</label>
             </div>
         </div>
 
-        <!-- SEÇÃO 3 – MATRIZ DE DIFICULDADE -->
+        <!-- Matriz dificuldade (HTML puro, revisado, sem erros) -->
         <div class="card">
-            <div class="card-title">⚠️ Nível de dificuldade por tarefa <span>3/7</span></div>
-            <div style="overflow-x: auto;">
-                <table id="matrizDificuldade">
-                    <thead><tr><th>Tarefa</th><th>1 (Muito fácil)</th><th>2 (Fácil)</th><th>3 (Médio)</th><th>4 (Difícil)</th><th>5 (Muito difícil)</th></tr></thead>
+            <div class="card-header">
+                <i class="fas fa-chart-line"></i>
+                <h2>Nível de dificuldade por tarefa</h2>
+                <span>1=muito fácil → 5=muito difícil</span>
+            </div>
+            <div class="difficulty-table-wrapper">
+                <table class="difficulty-table">
+                    <thead>
+                        <tr><th>Tarefa</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+                    </thead>
                     <tbody>
-                        <tr><td>Contas a pagar/receber</td><td class="radio-inline"><label><input type="radio" name="diff_contas" value="1">1</label></td><td><label><input type="radio" name="diff_contas" value="2">2</label></td><td><label><input type="radio" name="diff_contas" value="3">3</label></td><td><label><input type="radio" name="diff_contas" value="4">4</label></td><td><label><input type="radio" name="diff_contas" value="5">5</label></td></tr>
-                        <tr><td>Conciliação bancária</td><td><label><input type="radio" name="diff_concil" value="1">1</label></td><td><label><input type="radio" name="diff_concil" value="2">2</label></td><td><label><input type="radio" name="diff_concil" value="3">3</label></td><td><label><input type="radio" name="diff_concil" value="4">4</label></td><td><label><input type="radio" name="diff_concil" value="5">5</label></td></tr>
-                        <tr><td>Emissão de faturas</td><td><label><input type="radio" name="diff_fatura" value="1">1</label></td><td><label><input type="radio" name="diff_fatura" value="2">2</label></td><td><label><input type="radio" name="diff_fatura" value="3">3</label></td><td><label><input type="radio" name="diff_fatura" value="4">4</label></td><td><label><input type="radio" name="diff_fatura" value="5">5</label></td></tr>
-                        <tr><td>Registrar despesas</td><td><label><input type="radio" name="diff_despesa" value="1">1</label></td><td><label><input type="radio" name="diff_despesa" value="2">2</label></td><td><label><input type="radio" name="diff_despesa" value="3">3</label></td><td><label><input type="radio" name="diff_despesa" value="4">4</label></td><td><label><input type="radio" name="diff_despesa" value="5">5</label></td></tr>
-                        <tr><td>Gerar relatórios</td><td><label><input type="radio" name="diff_relatorio" value="1">1</label></td><td><label><input type="radio" name="diff_relatorio" value="2">2</label></td><td><label><input type="radio" name="diff_relatorio" value="3">3</label></td><td><label><input type="radio" name="diff_relatorio" value="4">4</label></td><td><label><input type="radio" name="diff_relatorio" value="5">5</label></td></tr>
-                        <tr><td>Importar/exportar dados</td><td><label><input type="radio" name="diff_import" value="1">1</label></td><td><label><input type="radio" name="diff_import" value="2">2</label></td><td><label><input type="radio" name="diff_import" value="3">3</label></td><td><label><input type="radio" name="diff_import" value="4">4</label></td><td><label><input type="radio" name="diff_import" value="5">5</label></td></tr>
-                        <tr><td>Controle de estoque</td><td><label><input type="radio" name="diff_estoque" value="1">1</label></td><td><label><input type="radio" name="diff_estoque" value="2">2</label></td><td><label><input type="radio" name="diff_estoque" value="3">3</label></td><td><label><input type="radio" name="diff_estoque" value="4">4</label></td><td><label><input type="radio" name="diff_estoque" value="5">5</label></td></tr>
-                        <tr><td>Lançamentos contábeis manuais</td><td><label><input type="radio" name="diff_lancmanual" value="1">1</label></td><td><label><input type="radio" name="diff_lancmanual" value="2">2</label></td><td><label><input type="radio" name="diff_lancmanual" value="3">3</label></td><td><label><input type="radio" name="diff_lancmanual" value="4">4</label></td><td><label><input type="radio" name="diff_lancmanual" value="5">5</label></td></tr>
-                        <tr><td>Configurar produtos/serviços</td><td><label><input type="radio" name="diff_config" value="1">1</label></td><td><label><input type="radio" name="diff_config" value="2">2</label></td><td><label><input type="radio" name="diff_config" value="3">3</label></td><td><label><input type="radio" name="diff_config" value="4">4</label></td><td><label><input type="radio" name="diff_config" value="5">5</label></td></tr>
-                        <tr><td>Folha de pagamento</td><td><label><input type="radio" name="diff_folha" value="1">1</label></td><td><label><input type="radio" name="diff_folha" value="2">2</label></td><td><label><input type="radio" name="diff_folha" value="3">3</label></td><td><label><input type="radio" name="diff_folha" value="4">4</label></td><td><label><input type="radio" name="diff_folha" value="5">5</label></td></tr>
+                        <!-- Contas a pagar/receber -->
+                        <tr><td style="text-align:left">Contas a pagar/receber</td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_contas" value="1">1</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_contas" value="2">2</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_contas" value="3">3</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_contas" value="4">4</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_contas" value="5">5</label></td>
+                        </tr>
+                        <!-- Conciliação bancária -->
+                        <tr><td style="text-align:left">Conciliação bancária</td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_concil" value="1">1</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_concil" value="2">2</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_concil" value="3">3</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_concil" value="4">4</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_concil" value="5">5</label></td>
+                        </tr>
+                        <!-- Emissão de faturas -->
+                        <tr><td style="text-align:left">Emissão de faturas</td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_fatura" value="1">1</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_fatura" value="2">2</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_fatura" value="3">3</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_fatura" value="4">4</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_fatura" value="5">5</label></td>
+                        </tr>
+                        <!-- Registrar despesas -->
+                        <tr><td style="text-align:left">Registrar despesas</td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_despesa" value="1">1</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_despesa" value="2">2</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_despesa" value="3">3</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_despesa" value="4">4</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_despesa" value="5">5</label></td>
+                         </tr>
+                        <!-- Gerar relatórios -->
+                        <tr><td style="text-align:left">Gerar relatórios</td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_relatorio" value="1">1</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_relatorio" value="2">2</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_relatorio" value="3">3</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_relatorio" value="4">4</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_relatorio" value="5">5</label></td>
+                         </tr>
+                        <!-- Importar/exportar -->
+                        <tr><td style="text-align:left">Importar/exportar dados</td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_import" value="1">1</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_import" value="2">2</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_import" value="3">3</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_import" value="4">4</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_import" value="5">5</label></td>
+                         </tr>
+                        <!-- Controle de estoque -->
+                        <tr><td style="text-align:left">Controle de estoque</td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_estoque" value="1">1</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_estoque" value="2">2</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_estoque" value="3">3</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_estoque" value="4">4</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_estoque" value="5">5</label></td>
+                         </tr>
+                        <!-- Lançamentos manuais -->
+                        <tr><td style="text-align:left">Lançamentos contábeis manuais</td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_lancmanual" value="1">1</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_lancmanual" value="2">2</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_lancmanual" value="3">3</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_lancmanual" value="4">4</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_lancmanual" value="5">5</label></td>
+                         </tr>
+                        <!-- Configurar produtos -->
+                        <tr><td style="text-align:left">Configurar produtos/serviços</td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_config" value="1">1</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_config" value="2">2</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_config" value="3">3</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_config" value="4">4</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_config" value="5">5</label></td>
+                         </tr>
+                        <!-- Folha de pagamento -->
+                        <tr><td style="text-align:left">Folha de pagamento</td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_folha" value="1">1</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_folha" value="2">2</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_folha" value="3">3</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_folha" value="4">4</label></td>
+                            <td class="radio-inline"><label><input type="radio" name="diff_folha" value="5">5</label></td>
+                         </tr>
                     </tbody>
                 </table>
             </div>
         </div>
 
-        <!-- SEÇÃO 4 – ERROS E CONCEITOS -->
+        <!-- Erros e conceitos -->
         <div class="card">
-            <div class="card-title">❌ Erros recorrentes & dificuldades conceituais <span>4/7</span></div>
+            <div class="card-header"><i class="fas fa-bug"></i><h2>Erros e obstáculos</h2><span>análise</span></div>
             <div class="form-group">
-                <label>6. Você já cometeu algum erro recorrente? Se sim, qual?</label>
-                <select name="erroRecorrente" style="width:100%">
+                <label>6. Qual erro recorrente você já cometeu?</label>
+                <select name="erroRecorrente">
                     <option value="">Selecione...</option>
-                    <option value="Erro na conciliação (valores não batem)">Erro na conciliação</option>
-                    <option value="Lançamento em conta errada">Lançamento em conta errada</option>
-                    <option value="Duplicação de transações">Duplicação de transações</option>
-                    <option value="Esquecer de lançar algo">Esquecer de lançar algo</option>
-                    <option value="Erro ao importar arquivo">Erro ao importar</option>
-                    <option value="Não sei identificar o erro">Não sei identificar</option>
-                    <option value="Outro">Outro (escreva abaixo)</option>
+                    <option>Erro na conciliação (valores não batem)</option>
+                    <option>Lançamento em conta errada</option>
+                    <option>Duplicação de transações</option>
+                    <option>Esquecer de lançar algo</option>
+                    <option>Erro ao importar arquivo</option>
+                    <option>Não sei identificar o erro</option>
+                    <option>Outro</option>
                 </select>
-                <input type="text" name="outroErro" placeholder="Descreva outro erro..." style="margin-top:8px;">
+                <input type="text" name="outroErro" placeholder="Descreva outro erro" style="margin-top:10px;">
             </div>
             <div class="form-group">
-                <label>7. O que você acha mais difícil de entender? (pode escolher até 2)</label>
+                <label>7. Maiores dificuldades conceituais (até 2)</label>
                 <div class="checkbox-group">
-                    <label><input type="checkbox" name="dificuldadeConceito" value="Lógica de débito e crédito"> Lógica débito/crédito</label>
-                    <label><input type="checkbox" name="dificuldadeConceito" value="Diferença entre fatura e recibo"> Diferença fatura/recibo</label>
-                    <label><input type="checkbox" name="dificuldadeConceito" value="Usar classes ou localizações"> Classes/localizações</label>
-                    <label><input type="checkbox" name="dificuldadeConceito" value="Lançamento de ajuste"> Lançamento de ajuste</label>
-                    <label><input type="checkbox" name="dificuldadeConceito" value="Gerar relatório específico"> Relatório específico</label>
-                    <label><input type="checkbox" name="dificuldadeConceito" value="Corrigir lançamento já feito"> Corrigir lançamento</label>
-                    <label><input type="checkbox" name="dificuldadeConceito" value="Navegação entre menus"> Navegação</label>
-                    <label><input type="checkbox" name="dificuldadeConceito" value="Outro:"> Outro: <input type="text" name="outroConceito" placeholder="qual?" style="width:auto; display:inline-block; width:150px;"></label>
+                    <label><input type="checkbox" name="conceito" value="Lógica débito/crédito"> Lógica débito/crédito</label>
+                    <label><input type="checkbox" name="conceito" value="Diferença fatura/recibo"> Diferença fatura/recibo</label>
+                    <label><input type="checkbox" name="conceito" value="Classes ou localizações"> Classes / localizações</label>
+                    <label><input type="checkbox" name="conceito" value="Lançamento de ajuste"> Lançamento de ajuste</label>
+                    <label><input type="checkbox" name="conceito" value="Relatório específico"> Gerar relatório específico</label>
+                    <label><input type="checkbox" name="conceito" value="Corrigir lançamento já feito"> Corrigir lançamento</label>
+                    <label><input type="checkbox" name="conceito" value="Navegação entre menus"> Navegação</label>
+                    <label><input type="checkbox" name="conceito" value="Outro"> Outro: <input type="text" name="outroConceito" placeholder="qual?" style="width:140px;"></label>
                 </div>
             </div>
         </div>
 
-        <!-- SEÇÃO 5 – COMPORTAMENTO -->
+        <!-- Comportamento e tempo -->
         <div class="card">
-            <div class="card-title">🧠 Quando tem dúvida <span>5/7</span></div>
+            <div class="card-header"><i class="fas fa-hourglass-half"></i><h2>Produtividade & suporte</h2><span>autopercepção</span></div>
             <div class="form-group">
-                <label>8. Quando você tem dúvida, o que costuma fazer?</label>
+                <label>8. Quando tem dúvida, o que faz?</label>
                 <div class="radio-group">
-                    <label><input type="radio" name="acaoDuvida" value="Pergunto a um colega"> Pergunto a um colega</label>
-                    <label><input type="radio" name="acaoDuvida" value="Tento achar sozinho nos menus"> Tento achar sozinho</label>
-                    <label><input type="radio" name="acaoDuvida" value="Uso a ajuda do QuickBooks"> Ajuda do QB (F1)</label>
-                    <label><input type="radio" name="acaoDuvida" value="Pesquiso no Google/YouTube"> Google/YouTube</label>
-                    <label><input type="radio" name="acaoDuvida" value="Chamo o gestor"> Chamo o gestor</label>
-                    <label><input type="radio" name="acaoDuvida" value="Deixo para resolver depois"> Deixo para depois</label>
+                    <label><input type="radio" name="acaoDuvida" value="Pergunto a um colega"> Colega</label>
+                    <label><input type="radio" name="acaoDuvida" value="Tento achar sozinho nos menus"> Tento sozinho</label>
+                    <label><input type="radio" name="acaoDuvida" value="Uso a ajuda do QuickBooks"> Ajuda do QB</label>
+                    <label><input type="radio" name="acaoDuvida" value="Pesquiso no Google/YouTube"> Google/YT</label>
+                    <label><input type="radio" name="acaoDuvida" value="Chamo o gestor"> Chamo gestor</label>
+                    <label><input type="radio" name="acaoDuvida" value="Deixo para resolver depois"> Deixo depois</label>
                 </div>
             </div>
-        </div>
-
-        <!-- SEÇÃO 6 – TEMPO E PERCEPÇÃO -->
-        <div class="card">
-            <div class="card-title">⏱️ Tempo e percepção <span>6/7</span></div>
-            <div class="form-group"><label>9. Tempo perdido por semana resolvendo problemas no QB?</label>
+            <div class="form-group"><label>9. Tempo médio perdido por semana com dificuldades?</label>
                 <div class="radio-group"><label><input type="radio" name="tempoPerdido" value="Menos de 1 hora"> <1h</label><label><input type="radio" name="tempoPerdido" value="1 a 3 horas"> 1-3h</label><label><input type="radio" name="tempoPerdido" value="3 a 5 horas"> 3-5h</label><label><input type="radio" name="tempoPerdido" value="Mais de 5 horas"> >5h</label></div>
             </div>
-            <div class="form-group"><label>10. O QuickBooks te ajuda a economizar tempo ou atrapalha?</label>
+            <div class="form-group"><label>10. O QuickBooks te ajuda ou atrapalha?</label>
                 <div class="radio-group"><label><input type="radio" name="ajudaPercepcao" value="Ajuda muito"> Ajuda muito</label><label><input type="radio" name="ajudaPercepcao" value="Ajuda um pouco"> Ajuda pouco</label><label><input type="radio" name="ajudaPercepcao" value="Nem ajuda nem atrapalha"> Neutro</label><label><input type="radio" name="ajudaPercepcao" value="Atrapalha mais que ajuda"> Atrapalha</label><label><input type="radio" name="ajudaPercepcao" value="Atrapalha muito"> Atrapalha muito</label></div>
             </div>
-            <div class="form-group"><label>11. Você já teve treinamento formal em QuickBooks?</label>
+            <div class="form-group"><label>11. Você já recebeu treinamento formal?</label>
                 <div class="radio-group"><label><input type="radio" name="treinamento" value="Sim, completo"> Completo</label><label><input type="radio" name="treinamento" value="Sim, básico"> Básico</label><label><input type="radio" name="treinamento" value="Apenas instruções rápidas"> Instruções rápidas</label><label><input type="radio" name="treinamento" value="Nenhum"> Nenhum</label></div>
             </div>
         </div>
 
-        <!-- SEÇÃO 7 – CONFIANÇA + ABERTAS -->
+        <!-- Fechamento -->
         <div class="card">
-            <div class="card-title">🎯 Confiança e melhorias <span>7/7</span></div>
-            <div class="form-group"><label>12. Confiança para usar o QuickBooks sozinho (1 a 5)</label>
+            <div class="card-header"><i class="fas fa-star"></i><h2>Confiança & sugestões</h2><span>aberto</span></div>
+            <div class="form-group"><label>12. Confiança para usar sozinho (1 a 5)</label>
                 <div class="radio-group"><label><input type="radio" name="confianca" value="1">1 (nada)</label><label><input type="radio" name="confianca" value="2">2</label><label><input type="radio" name="confianca" value="3">3</label><label><input type="radio" name="confianca" value="4">4</label><label><input type="radio" name="confianca" value="5">5 (total)</label></div>
             </div>
-            <div class="form-group"><label>13. O que você mais gostaria de aprender ou melhorar no QuickBooks?</label><textarea name="aprender" rows="3" placeholder="Ex: conciliação automática, relatórios gerenciais..."></textarea></div>
-            <div class="form-group"><label>14. Se pudesse pedir uma melhoria ou funcionalidade, qual seria?</label><textarea name="melhoria" rows="2" placeholder="Sugestões de funcionalidades..."></textarea></div>
+            <div class="form-group"><label>13. O que mais gostaria de aprender ou melhorar?</label><textarea name="aprender" rows="3" placeholder="ex.: conciliação automática, dashboards, atalhos..."></textarea></div>
+            <div class="form-group"><label>14. Sugestão de melhoria ou funcionalidade?</label><textarea name="melhoria" rows="2" placeholder="Como podemos tornar o QuickBooks mais fácil para você?"></textarea></div>
         </div>
 
-        <div class="btn-group">
-            <button type="button" id="copiarBtn">📋 Copiar respostas (texto)</button>
-            <button type="button" id="enviarEmailBtn" class="btn-email">✉️ Enviar respostas para hanzdomingos@gmail.com</button>
-            <button type="reset" class="btn-secondary">🗑️ Limpar tudo</button>
+        <div class="button-group">
+            <button type="button" class="btn btn-secondary" id="copyBtn"><i class="fas fa-copy"></i> Copiar respostas</button>
+            <button type="button" class="btn btn-email" id="emailBtn"><i class="fas fa-paper-plane"></i> Enviar para hanzdomingos@gmail.com</button>
+            <button type="reset" class="btn btn-secondary"><i class="fas fa-undo-alt"></i> Limpar tudo</button>
         </div>
-        <footer>✓ Ao clicar em "Enviar respostas", seu programa de e-mail abrirá com tudo preenchido. Basta enviar.</footer>
+        <footer>✓ Suas respostas ficam apenas neste navegador. O e-mail será aberto com todos os dados preenchidos.</footer>
     </form>
 </div>
 
+<!-- Modal preview -->
+<div id="previewModal" class="modal">
+    <div class="modal-card">
+        <h3><i class="fas fa-envelope-open-text"></i> Prévia das respostas</h3>
+        <pre id="modalPreContent"></pre>
+        <div class="modal-actions">
+            <button class="btn btn-secondary" id="closeModalBtn">Fechar</button>
+            <button class="btn btn-primary" id="copyModalBtn">Copiar texto</button>
+        </div>
+    </div>
+</div>
+
 <script>
-    const form = document.getElementById('questionarioForm');
+    const form = document.getElementById('qbForm');
 
-    function coletarRespostas() {
-        const respostas = {};
+    function collectAnswers() {
+        const data = {};
 
-        // Perfil
-        respostas.tempoUso = document.querySelector('input[name="tempoUso"]:checked')?.value || '';
-        respostas.frequencia = document.querySelector('input[name="frequencia"]:checked')?.value || '';
-        respostas.versao = document.querySelector('input[name="versao"]:checked')?.value || '';
-
-        // Tarefas selecionadas
-        const tarefasSelecionadas = Array.from(document.querySelectorAll('#tarefasCheckbox input[type="checkbox"]:checked')).map(cb => cb.value);
-        respostas.tarefasExecutadas = tarefasSelecionadas;
-
-        // Matriz de dificuldade
-        const dificuldadeMap = {
-            diff_contas: 'Contas a pagar/receber',
-            diff_concil: 'Conciliação bancária',
-            diff_fatura: 'Emissão de faturas',
-            diff_despesa: 'Registrar despesas',
-            diff_relatorio: 'Gerar relatórios',
-            diff_import: 'Importar/exportar dados',
-            diff_estoque: 'Controle de estoque',
-            diff_lancmanual: 'Lançamentos manuais',
-            diff_config: 'Configurar produtos/serviços',
+        data.tempoUso = document.querySelector('input[name="tempoUso"]:checked')?.value || '';
+        data.frequencia = document.querySelector('input[name="frequencia"]:checked')?.value || '';
+        data.versao = document.querySelector('input[name="versao"]:checked')?.value || '';
+        data.tarefas = Array.from(document.querySelectorAll('#tarefasGrid input[type="checkbox"]:checked')).map(cb => cb.value);
+        
+        const diffs = {
+            diff_contas: 'Contas a pagar/receber', diff_concil: 'Conciliação bancária', diff_fatura: 'Emissão de faturas',
+            diff_despesa: 'Registrar despesas', diff_relatorio: 'Gerar relatórios', diff_import: 'Importar/exportar',
+            diff_estoque: 'Controle de estoque', diff_lancmanual: 'Lançamentos manuais', diff_config: 'Configurar produtos',
             diff_folha: 'Folha de pagamento'
         };
-        let dificuldades = {};
-        for (let [name, label] of Object.entries(dificuldadeMap)) {
-            let el = document.querySelector(`input[name="${name}"]:checked`);
-            dificuldades[label] = el ? el.value : null;
+        let dificuldadeObj = {};
+        for (let [key, label] of Object.entries(diffs)) {
+            let selected = document.querySelector(`input[name="${key}"]:checked`);
+            dificuldadeObj[label] = selected ? selected.value : null;
         }
-        respostas.nivelDificuldade = dificuldades;
-
-        // Erro recorrente
+        data.nivelDificuldade = dificuldadeObj;
+        
         let erroSelect = document.querySelector('select[name="erroRecorrente"]').value;
         let outroErro = document.querySelector('input[name="outroErro"]').value;
-        respostas.erroRecorrente = (erroSelect === 'Outro' && outroErro) ? `Outro: ${outroErro}` : erroSelect;
-
-        // Dificuldade conceitual (checkbox)
-        let conceitos = Array.from(document.querySelectorAll('input[name="dificuldadeConceito"]:checked')).map(cb => cb.value);
+        data.erroRecorrente = (erroSelect === 'Outro' && outroErro) ? `Outro: ${outroErro}` : erroSelect;
+        
+        let conceitos = Array.from(document.querySelectorAll('input[name="conceito"]:checked')).map(cb => cb.value);
         let outroConceitoInput = document.querySelector('input[name="outroConceito"]');
-        if (outroConceitoInput && outroConceitoInput.value.trim() !== "") conceitos.push(`Outro: ${outroConceitoInput.value}`);
-        respostas.dificuldadeConceitual = conceitos;
-
-        // Ação dúvida
-        respostas.acaoDuvida = document.querySelector('input[name="acaoDuvida"]:checked')?.value || '';
-        respostas.tempoPerdido = document.querySelector('input[name="tempoPerdido"]:checked')?.value || '';
-        respostas.ajudaPercepcao = document.querySelector('input[name="ajudaPercepcao"]:checked')?.value || '';
-        respostas.treinamento = document.querySelector('input[name="treinamento"]:checked')?.value || '';
-        respostas.confianca = document.querySelector('input[name="confianca"]:checked')?.value || '';
-        respostas.gostariaDeAprender = document.querySelector('textarea[name="aprender"]').value;
-        respostas.sugestaoMelhoria = document.querySelector('textarea[name="melhoria"]').value;
-
-        return respostas;
+        if (outroConceitoInput && outroConceitoInput.value.trim()) conceitos.push(`Outro: ${outroConceitoInput.value}`);
+        data.conceitosDificeis = conceitos;
+        
+        data.acaoDuvida = document.querySelector('input[name="acaoDuvida"]:checked')?.value || '';
+        data.tempoPerdido = document.querySelector('input[name="tempoPerdido"]:checked')?.value || '';
+        data.ajudaPercepcao = document.querySelector('input[name="ajudaPercepcao"]:checked')?.value || '';
+        data.treinamento = document.querySelector('input[name="treinamento"]:checked')?.value || '';
+        data.confianca = document.querySelector('input[name="confianca"]:checked')?.value || '';
+        data.aprender = document.querySelector('textarea[name="aprender"]').value;
+        data.melhoria = document.querySelector('textarea[name="melhoria"]').value;
+        return data;
     }
 
-    function formatarRespostasTexto(respostas) {
-        let txt = "===== DIAGNÓSTICO QUICKBOOKS =====\n\n";
-        txt += `📅 Tempo de uso: ${respostas.tempoUso || "—"}\n`;
-        txt += `🔄 Frequência: ${respostas.frequencia || "—"}\n`;
-        txt += `💻 Versão: ${respostas.versao || "—"}\n\n`;
-        txt += `✅ Tarefas executadas: ${respostas.tarefasExecutadas.length ? respostas.tarefasExecutadas.join(", ") : "Nenhuma selecionada"}\n\n`;
-        txt += `⚠️ Nível de dificuldade (1=fácil a 5=muito difícil):\n`;
-        for (let [tarefa, nivel] of Object.entries(respostas.nivelDificuldade)) {
-            txt += `   - ${tarefa}: ${nivel || "não respondido"}\n`;
+    function formatForEmail(d) {
+        let txt = "🔷 DIAGNÓSTICO QUICKBOOKS — FUNCIONÁRIO 🔷\n\n";
+        txt += `📅 Tempo de uso: ${d.tempoUso || "—"}\n`;
+        txt += `🔄 Frequência: ${d.frequencia || "—"}\n`;
+        txt += `💻 Versão: ${d.versao || "—"}\n\n`;
+        txt += `✅ Tarefas executadas: ${d.tarefas.length ? d.tarefas.join(", ") : "nenhuma"}\n\n`;
+        txt += `⚠️ Dificuldade por tarefa (1=fácil → 5=muito difícil):\n`;
+        for (let [task, level] of Object.entries(d.nivelDificuldade)) {
+            txt += `   • ${task}: ${level || "não respondeu"}\n`;
         }
-        txt += `\n❌ Erro recorrente: ${respostas.erroRecorrente || "—"}\n`;
-        txt += `🧩 Dificuldades conceituais: ${respostas.dificuldadeConceitual.length ? respostas.dificuldadeConceitual.join(", ") : "nenhuma"}\n`;
-        txt += `🆘 Quando tem dúvida: ${respostas.acaoDuvida || "—"}\n`;
-        txt += `⏱️ Tempo perdido/semana: ${respostas.tempoPerdido || "—"}\n`;
-        txt += `📈 Percepção sobre o QB: ${respostas.ajudaPercepcao || "—"}\n`;
-        txt += `🎓 Treinamento: ${respostas.treinamento || "—"}\n`;
-        txt += `🎯 Confiança (1-5): ${respostas.confianca || "—"}\n`;
-        txt += `📝 O que gostaria de aprender: ${respostas.gostariaDeAprender || "—"}\n`;
-        txt += `💡 Sugestão de melhoria: ${respostas.sugestaoMelhoria || "—"}\n`;
+        txt += `\n❌ Erro recorrente: ${d.erroRecorrente || "—"}\n`;
+        txt += `🧠 Dificuldades conceituais: ${d.conceitosDificeis.length ? d.conceitosDificeis.join(", ") : "nenhuma"}\n`;
+        txt += `🆘 Quando tem dúvida: ${d.acaoDuvida || "—"}\n`;
+        txt += `⏱️ Tempo perdido/semana: ${d.tempoPerdido || "—"}\n`;
+        txt += `📈 Percepção: ${d.ajudaPercepcao || "—"}\n`;
+        txt += `🎓 Treinamento: ${d.treinamento || "—"}\n`;
+        txt += `🎯 Confiança (1-5): ${d.confianca || "—"}\n`;
+        txt += `📝 Quer aprender: ${d.aprender || "—"}\n`;
+        txt += `💡 Sugestão: ${d.melhoria || "—"}\n`;
         return txt;
     }
 
-    // Botão copiar
-    document.getElementById('copiarBtn').addEventListener('click', () => {
-        const respostas = coletarRespostas();
-        const texto = formatarRespostasTexto(respostas);
-        navigator.clipboard.writeText(texto).then(() => {
-            alert("✅ Respostas copiadas para a área de transferência! Cole em um e-mail ou bloco de notas.");
-        }).catch(() => alert("Não foi possível copiar, mas você pode selecionar manualmente."));
+    document.getElementById('copyBtn').addEventListener('click', () => {
+        const answers = collectAnswers();
+        const text = formatForEmail(answers);
+        navigator.clipboard.writeText(text).then(() => alert("✅ Respostas copiadas! Cole onde precisar."));
     });
 
-    // Botão enviar e-mail (abre cliente de e-mail)
-    document.getElementById('enviarEmailBtn').addEventListener('click', () => {
-        const respostas = coletarRespostas();
-        const texto = formatarRespostasTexto(respostas);
-        const assunto = encodeURIComponent("Diagnóstico QuickBooks - Respostas do funcionário");
-        const corpo = encodeURIComponent(texto);
-        const emailDestino = "hanzdomingos@gmail.com";
-        window.location.href = `mailto:${emailDestino}?subject=${assunto}&body=${corpo}`;
+    document.getElementById('emailBtn').addEventListener('click', () => {
+        const answers = collectAnswers();
+        const body = formatForEmail(answers);
+        const subject = encodeURIComponent("Diagnóstico QuickBooks - respostas do colaborador");
+        const mailtoLink = `mailto:hanzdomingos@gmail.com?subject=${subject}&body=${encodeURIComponent(body)}`;
+        window.location.href = mailtoLink;
     });
+
+    // Botão visualizar respostas (adicional)
+    const viewBtn = document.createElement('button');
+    viewBtn.className = 'btn btn-secondary';
+    viewBtn.innerHTML = '<i class="fas fa-eye"></i> Visualizar respostas';
+    viewBtn.style.marginLeft = 'auto';
+    document.querySelector('.button-group').prepend(viewBtn);
+    const modal = document.getElementById('previewModal');
+    const modalPre = document.getElementById('modalPreContent');
+    viewBtn.addEventListener('click', () => {
+        const answers = collectAnswers();
+        modalPre.innerText = formatForEmail(answers);
+        modal.style.display = 'flex';
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', () => modal.style.display = 'none');
+    document.getElementById('copyModalBtn').addEventListener('click', () => {
+        const text = modalPre.innerText;
+        navigator.clipboard.writeText(text).then(() => alert("Copiado!"));
+    });
+    window.addEventListener('click', (e) => { if(e.target === modal) modal.style.display = 'none'; });
 </script>
 </body>
 </html>
